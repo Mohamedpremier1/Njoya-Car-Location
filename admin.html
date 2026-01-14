@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration - NjoyaCar</title>
+    <link rel="stylesheet" href="MHD.html">
+    <link rel="stylesheet" href="mhd.css">
+    <link rel="stylesheet" href="admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- EN-TÊTE -->
+   <!-- Dans le header de admin.html -->
+<!-- Dans le header de admin.html -->
+<header>
+    <div class="container">
+        <div class="logo">
+            <a href="MHD.html">
+                <i class="fas fa-car"></i>
+                <h1>Njoya<span>Car</span></h1>
+            </a>
+        </div>
+        <nav>
+            <a href="MHD.html"><i class="fas fa-home"></i> Site public</a>
+            <a href="admin.html" class="active"><i class="fas fa-cog"></i> Administration</a>
+            <!-- IMPORTANT : Cet ID doit correspondre au JS -->
+            <a href="#" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Déconnexion
+            </a>
+        </nav>
+    </div>
+</header>
+    <!-- CONTENU PRINCIPAL -->
+    <main class="admin-container">
+        <!-- EN-TÊTE ADMIN -->
+        <div class="admin-header">
+            <h1><i class="fas fa-user-shield"></i> Tableau de bord administrateur</h1>
+            <p>Gérez vos véhicules, réservations et clients</p>
+        </div>
+        
+        <!-- STATISTIQUES -->
+        <div class="admin-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalVehicles">6</div>
+                <div class="stat-label">Véhicules en ligne</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalLocation">4</div>
+                <div class="stat-label">À louer</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalVente">2</div>
+                <div class="stat-label">À vendre</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalReservations">0</div>
+                <div class="stat-label">Réservations</div>
+            </div>
+        </div>
+        
+        <!-- PANEL ADMIN -->
+        <div class="admin-panel">
+            <!-- SIDEBAR -->
+            <div class="admin-sidebar">
+                <div class="admin-nav">
+                    <a href="#" class="active" onclick="showTab('tab-vehicles')">
+                        <i class="fas fa-car"></i> Véhicules
+                    </a>
+                    <a href="#" onclick="showTab('tab-reservations')">
+                        <i class="fas fa-calendar-check"></i> Réservations
+                    </a>
+                    <a href="#" onclick="showTab('tab-clients')">
+                        <i class="fas fa-users"></i> Clients
+                    </a>
+                    <a href="#" onclick="showTab('tab-settings')">
+                        <i class="fas fa-cogs"></i> Paramètres
+                    </a>
+                </div>
+                
+                <div class="export-section">
+                    <h3><i class="fas fa-download"></i> Export</h3>
+                    <button class="btn btn-success" onclick="exportData()">
+                        <i class="fas fa-file-export"></i> Exporter les données
+                    </button>
+                    <button class="btn btn-info" onclick="importData()" style="margin-top: 10px;">
+                        <i class="fas fa-file-import"></i> Importer
+                    </button>
+                </div>
+            </div>
+            
+            <!-- CONTENU -->
+            <div class="admin-content">
+                <!-- ONGLET VÉHICULES -->
+                <div id="tab-vehicles" class="tab-content active">
+                    <h2><i class="fas fa-car"></i> Gestion des véhicules</h2>
+                    
+                    <!-- FORMULAIRE AJOUT/MODIFICATION -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-plus-circle"></i> Ajouter/Modifier un véhicule</h3>
+                        
+                        <form id="vehicleForm">
+                            <input type="hidden" id="vehicleId">
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="vehicleName"><i class="fas fa-car"></i> Nom du véhicule *</label>
+                                    <input type="text" id="vehicleName" placeholder="Ex: Peugeot 208" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="vehicleCategory"><i class="fas fa-tag"></i> Catégorie *</label>
+                                    <select id="vehicleCategory" required onchange="togglePriceField()">
+                                        <option value="">Sélectionnez...</option>
+                                        <option value="Location">Location</option>
+                                        <option value="Vente">Vente</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="vehicleType"><i class="fas fa-car-side"></i> Type *</label>
+                                    <select id="vehicleType" required>
+                                        <option value="">Sélectionnez...</option>
+                                        <option value="Voiture">Voiture</option>
+                                        <option value="SUV">SUV</option>
+                                        <option value="Moto">Moto</option>
+                                        <option value="Utilitaire">Utilitaire</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="vehiclePrice" id="priceLabel"><i class="fas fa-euro-sign"></i> Prix *</label>
+                                    <input type="text" id="vehiclePrice" placeholder="Ex: 45€/jour ou 25 000€" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="vehicleYear"><i class="fas fa-calendar-alt"></i> Année *</label>
+                                    <input type="text" id="vehicleYear" placeholder="Ex: 2023" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="vehicleKm"><i class="fas fa-tachometer-alt"></i> Kilométrage</label>
+                                    <input type="text" id="vehicleKm" placeholder="Ex: 15 000 km">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="vehicleFuel"><i class="fas fa-gas-pump"></i> Carburant</label>
+                                    <select id="vehicleFuel">
+                                        <option value="">Sélectionnez...</option>
+                                        <option value="Essence">Essence</option>
+                                        <option value="Diesel">Diesel</option>
+                                        <option value="Électrique">Électrique</option>
+                                        <option value="Hybride">Hybride</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="vehicleColor"><i class="fas fa-palette"></i> Couleur</label>
+                                    <input type="text" id="vehicleColor" placeholder="Ex: Blanc nacré">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="vehicleDescription"><i class="fas fa-file-alt"></i> Description *</label>
+                                <textarea id="vehicleDescription" rows="3" placeholder="Description du véhicule..." required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="vehicleEquipments"><i class="fas fa-check-circle"></i> Équipements</label>
+                                <textarea id="vehicleEquipments" rows="2" placeholder="Liste des équipements (séparés par des virgules)"></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="vehicleImage1"><i class="fas fa-image"></i> Image principale URL *</label>
+                                    <input type="url" id="vehicleImage1" placeholder="https://exemple.com/image.jpg" required>
+                                    <div class="image-preview" id="preview1">
+                                        <span class="preview-text">Aperçu</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="vehicleImage2"><i class="fas fa-images"></i> Image 2 URL</label>
+                                    <input type="url" id="vehicleImage2" placeholder="https://exemple.com/image2.jpg">
+                                    <div class="image-preview" id="preview2">
+                                        <span class="preview-text">Aperçu</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Enregistrer
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                                    <i class="fas fa-times"></i> Annuler
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- LISTE DES VÉHICULES -->
+                    <div class="vehicles-list">
+                        <h3><i class="fas fa-list"></i> Véhicules en ligne</h3>
+                        <div id="vehiclesContainer">
+                            <!-- Les véhicules seront ajoutés ici par JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ONGLET RÉSERVATIONS -->
+                <div id="tab-reservations" class="tab-content">
+                    <h2><i class="fas fa-calendar-check"></i> Gestion des réservations</h2>
+                    <p class="empty-state">Aucune réservation pour le moment.</p>
+                </div>
+                
+                <!-- ONGLET CLIENTS -->
+                <div id="tab-clients" class="tab-content">
+                    <h2><i class="fas fa-users"></i> Gestion des clients</h2>
+                    <p class="empty-state">Aucun client enregistré.</p>
+                </div>
+                
+                <!-- ONGLET PARAMÈTRES -->
+                <div id="tab-settings" class="tab-content">
+                    <h2><i class="fas fa-cogs"></i> Paramètres du site</h2>
+                    
+                    <div class="form-section">
+                        <h3><i class="fas fa-info-circle"></i> Informations de contact</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="sitePhone"><i class="fas fa-phone"></i> Téléphone</label>
+                                <input type="tel" id="sitePhone" value="01 23 45 67 89">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="siteEmail"><i class="fas fa-envelope"></i> Email</label>
+                                <input type="email" id="siteEmail" value="contact@autoplus.fr">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="siteAddress"><i class="fas fa-map-marker-alt"></i> Adresse</label>
+                            <input type="text" id="siteAddress" value="123 Rue de l'Auto, Paris">
+                        </div>
+                        
+                        <button class="btn btn-primary">
+                            <i class="fas fa-save"></i> Enregistrer les paramètres
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>

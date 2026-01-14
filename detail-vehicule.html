@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail Véhicule | NjoyaCar</title>
+    <link rel="stylesheet" href="mhd.css">
+    <link rel="stylesheet" href="style-detail.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Cache toutes les sections véhicules par défaut */
+        .vehicle-section {
+            display: none;
+        }
+        
+        /* Affiche seulement la section active */
+        .vehicle-section:target {
+            display: block;
+        }
+        
+        /* Menu de navigation entre véhicules */
+        .vehicle-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .vehicle-nav a {
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            border: 2px solid #3498db;
+            transition: all 0.3s;
+        }
+        
+        .vehicle-nav a:hover {
+            background: #3498db;
+            color: white;
+        }
+        
+        /* Indicateur de véhicule actif */
+        .current-vehicle {
+            background: #3498db !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="MHD.html">
+                    <i class="fas fa-car"></i>
+                    <h1>Njoya<span>Car</span></h1>
+                </a>
+            </div>
+            <nav>
+                <a href="MHD.html"><i class="fas fa-home"></i> Accueil</a>
+                <a href="MHD.html"><i class="fas fa-car-side"></i> Véhicules</a>
+                <a href="MHD.html"><i class="fas fa-phone"></i> Contact</a>
+            </nav>
+            <a href="page connexion.html" class="btn-connexion">
+                <i class="fas fa-user-plus"></i> S'inscrire
+            </a>
+        </div>
+    </header>
+
+    <main class="detail-container">
+        <!-- Retour à la liste -->
+        <a href="page connexion.html" class="btn-retour">
+            <i class="fas fa-arrow-left"></i> Retour aux véhicules
+        </a>
+
+        <!-- NAVIGATION ENTRE VÉHICULES -->
+        <div class="vehicle-nav">
+            <a href="#vehicule1" id="nav1">Peugeot 208</a>
+            <a href="#vehicule2" id="nav2">Mercedes</a>
+            <a href="#vehicule3" id="nav3">BMW X5</a>
+            <a href="#vehicule4" id="nav4">Yamaha</a>
+            <a href="#vehicule5" id="nav5">Renault Zoé</a>
+            <a href="#vehicule6" id="nav6">Ford Transit</a>
+        </div>
+
+        
+        <!-- VÉHICULE 1 - RAV4 -->
+         
+        <section class="vehicle-section" id="vehicule1">
+            <div class="detail-content">
+                <!-- IMAGES -->
+                <div class="detail-gallery">
+                    <div class="main-image">
+                        <img src="img/2.jpeg" alt="RAV4">
+                    </div>
+                    <div class="thumbnails">
+                        <img src="img/3.jpeg" alt="Vue avant">
+                        <img src="img/4.jpeg" alt="Intérieur">
+                        <img src="img/5.jpeg" alt="Tableau de bord">
+                    </div>
+                </div>
+
+                <!-- INFORMATIONS -->
+                <div class="detail-info">
+                    <div class="vehicle-header">
+                        <h1>RAV4</h1>
+                        <div class="vehicle-badge location">Location</div>
+                        <div class="vehicle-price">70 000 Fcfa <span>/ jour</span></div>
+                    </div>
+
+                    <div class="vehicle-specs">
+                        <h2><i class="fas fa-cogs"></i> Caractéristiques</h2>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <strong>Année</strong>
+                                    <span>2022</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <div>
+                                    <strong>Kilométrage</strong>
+                                    <span>15 000 km</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-gas-pump"></i>
+                                <div>
+                                    <strong>Carburant</strong>
+                                    <span>Essence</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-palette"></i>
+                                <div>
+                                    <strong>Couleur</strong>
+                                    <span>Blanc nacré</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-cog"></i>
+                                <div>
+                                    <strong>Transmission</strong>
+                                    <span>Manuelle</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <strong>Places</strong>
+                                    <span>5 personnes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vehicle-description">
+                        <h2><i class="fas fa-file-alt"></i> Description</h2>
+                        <p>La RAV4 est une citadine compacte et économique, parfaite pour la ville comme pour la route. Avec son design moderne et ses équipements de dernière génération, elle allie confort et praticité.</p>
+                        
+                        <h3>Équipements inclus :</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Climatisation automatique</li>
+                            <li><i class="fas fa-check"></i> Système audio Bluetooth</li>
+                            <li><i class="fas fa-check"></i> Caméra de recul</li>
+                            <li><i class="fas fa-check"></i> Régulateur de vitesse</li>
+                            <li><i class="fas fa-check"></i> GPS intégré</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- FORMULAIRE DE RÉSERVATION -->
+                <div class="reservation-form">
+                    <div class="form-header">
+                        <h2><i class="fas fa-calendar-plus"></i> Réserver ce véhicule</h2>
+                        <div class="price-summary">
+                            <div class="price-item">
+                                <span>Location jour :</span>
+                                <span>70 000 Fcfa</span>
+                            </div>
+                            <div class="price-total">
+                                <span>Total estimé :</span>
+                                <span class="total">70 000 Fcfa/jour</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <input type="hidden" name="véhicule" value="RAV4">
+                        <input type="hidden" name="prix" value="70000F/jour">
+                        <input type="hidden" name="type" value="location">
+                        
+                        <div class="form-group">
+                            <label for="nom1"><i class="fas fa-user"></i> Nom complet *</label>
+                            <input type="text" id="nom1" name="nom" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email1"><i class="fas fa-envelope"></i> Email *</label>
+                            <input type="email" id="email1" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telephone1"><i class="fas fa-phone"></i> Téléphone *</label>
+                            <input type="tel" id="telephone1" name="telephone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dates1"><i class="fas fa-calendar-day"></i> Période souhaitée *</label>
+                            <div class="date-inputs">
+                                <input type="date" id="dateDebut1" name="date_debut" required>
+                                <span>au</span>
+                                <input type="date" id="dateFin1" name="date_fin" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message1"><i class="fas fa-comment"></i> Message</label>
+                            <textarea id="message1" name="message" rows="3" placeholder="Informations supplémentaires..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-reserver">
+                            <i class="fas fa-paper-plane"></i> Envoyer la demande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+         <!-- VÉHICULE 2 - Toyota Avensis -->
+         
+        <section class="vehicle-section" id="vehicule2">
+            <div class="detail-content">
+                <!-- IMAGES -->
+                <div class="detail-gallery">
+                    <div class="main-image">
+                        <img src="img/NA-img20240531wa0024-665c94ca3c1ff.webp" alt="Toyota Avensis">
+                    </div>
+                    <div class="thumbnails">
+                        <img src="img/3.jpeg" alt="Vue avant">
+                        <img src="img/4.jpeg" alt="Intérieur">
+                        <img src="img/5.jpeg" alt="Tableau de bord">
+                    </div>
+                </div>
+
+                <!-- INFORMATIONS -->
+                <div class="detail-info">
+                    <div class="vehicle-header">
+                        <h1>Peugeot 208</h1>
+                        <div class="vehicle-badge location">Location</div>
+                        <div class="vehicle-price">70 000 Fcfa <span>/ jour</span></div>
+                    </div>
+
+                    <div class="vehicle-specs">
+                        <h2><i class="fas fa-cogs"></i> Caractéristiques</h2>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <strong>Année</strong>
+                                    <span>2022</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <div>
+                                    <strong>Kilométrage</strong>
+                                    <span>15 000 km</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-gas-pump"></i>
+                                <div>
+                                    <strong>Carburant</strong>
+                                    <span>Essence</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-palette"></i>
+                                <div>
+                                    <strong>Couleur</strong>
+                                    <span>Blanc nacré</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-cog"></i>
+                                <div>
+                                    <strong>Transmission</strong>
+                                    <span>Manuelle</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <strong>Places</strong>
+                                    <span>5 personnes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vehicle-description">
+                        <h2><i class="fas fa-file-alt"></i> Description</h2>
+                        <p>La Peugeot 208 est une citadine compacte et économique, parfaite pour la ville comme pour la route. Avec son design moderne et ses équipements de dernière génération, elle allie confort et praticité.</p>
+                        
+                        <h3>Équipements inclus :</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Climatisation automatique</li>
+                            <li><i class="fas fa-check"></i> Système audio Bluetooth</li>
+                            <li><i class="fas fa-check"></i> Caméra de recul</li>
+                            <li><i class="fas fa-check"></i> Régulateur de vitesse</li>
+                            <li><i class="fas fa-check"></i> GPS intégré</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- FORMULAIRE DE RÉSERVATION -->
+                <div class="reservation-form">
+                    <div class="form-header">
+                        <h2><i class="fas fa-calendar-plus"></i> Réserver ce véhicule</h2>
+                        <div class="price-summary">
+                            <div class="price-item">
+                                <span>Location jour :</span>
+                                <span>70 000 Fcfa</span>
+                            </div>
+                            <div class="price-total">
+                                <span>Total estimé :</span>
+                                <span class="total">70 000 Fcfa/jour</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <input type="hidden" name="véhicule" value="Peugeot 208">
+                        <input type="hidden" name="prix" value="70000F/jour">
+                        <input type="hidden" name="type" value="location">
+                        
+                        <div class="form-group">
+                            <label for="nom1"><i class="fas fa-user"></i> Nom complet *</label>
+                            <input type="text" id="nom1" name="nom" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email1"><i class="fas fa-envelope"></i> Email *</label>
+                            <input type="email" id="email1" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telephone1"><i class="fas fa-phone"></i> Téléphone *</label>
+                            <input type="tel" id="telephone1" name="telephone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dates1"><i class="fas fa-calendar-day"></i> Période souhaitée *</label>
+                            <div class="date-inputs">
+                                <input type="date" id="dateDebut1" name="date_debut" required>
+                                <span>au</span>
+                                <input type="date" id="dateFin1" name="date_fin" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message1"><i class="fas fa-comment"></i> Message</label>
+                            <textarea id="message1" name="message" rows="3" placeholder="Informations supplémentaires..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-reserver">
+                            <i class="fas fa-paper-plane"></i> Envoyer la demande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- VÉHICULE 3 - MERCEDES CLASSE A -->
+
+        <section class="vehicle-section" id="vehicule3">
+            <div class="detail-content">
+                <!-- IMAGES -->
+                <div class="detail-gallery">
+                    <div class="main-image">
+                        <img src="img/4.jpeg" alt="Mercedes Classe A">
+
+                    </div>
+                    <div class="thumbnails">
+                        <img src="img/2.jpeg" alt="Vue avant">
+                        <img src="img/4.jpeg" alt="Intérieur">
+                        <img src="img/6.jpeg" alt="Tableau de bord">
+                    </div>
+                </div>
+
+                <!-- INFORMATIONS -->
+                <div class="detail-info">
+                    <div class="vehicle-header">
+                        <h1>Mercedes Classe A</h1>
+                        <div class="vehicle-badge location">Location</div>
+                        <div class="vehicle-price">120 000 Fcfa <span>/ jour</span></div>
+                    </div>
+
+                    <div class="vehicle-specs">
+                        <h2><i class="fas fa-cogs"></i> Caractéristiques</h2>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <strong>Année</strong>
+                                    <span>2023</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <div>
+                                    <strong>Kilométrage</strong>
+                                    <span>8 000 km</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-gas-pump"></i>
+                                <div>
+                                    <strong>Carburant</strong>
+                                    <span>Diesel</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-palette"></i>
+                                <div>
+                                    <strong>Couleur</strong>
+                                    <span>Noir métallisé</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-cog"></i>
+                                <div>
+                                    <strong>Transmission</strong>
+                                    <span>Automatique</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <strong>Places</strong>
+                                    <span>5 personnes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vehicle-description">
+                        <h2><i class="fas fa-file-alt"></i> Description</h2>
+                        <p>La Mercedes Classe A incarne le luxe et le confort allemand. Avec son intérieur premium, ses technologies avancées et ses performances exceptionnelles, elle offre une expérience de conduite unique.</p>
+                        
+                        <h3>Équipements inclus :</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Climatisation bi-zone</li>
+                            <li><i class="fas fa-check"></i> Écran tactile 10,25 pouces</li>
+                            <li><i class="fas fa-check"></i> Sièges chauffants/massants</li>
+                            <li><i class="fas fa-check"></i> Assistance conduite semi-autonome</li>
+                            <li><i class="fas fa-check"></i> Système audio haut de gamme</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- FORMULAIRE DE RÉSERVATION -->
+                <div class="reservation-form">
+                    <div class="form-header">
+                        <h2><i class="fas fa-calendar-plus"></i> Réserver ce véhicule</h2>
+                        <div class="price-summary">
+                            <div class="price-item">
+                                <span>Location jour :</span>
+                                <span>120 000 Fcfa</span>
+                            </div>
+                            <div class="price-total">
+                                <span>Total estimé :</span>
+                                <span class="total">120 000 Fc/jour</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <input type="hidden" name="véhicule" value="Mercedes Classe A">
+                        <input type="hidden" name="prix" value="120000f/jour">
+                        <input type="hidden" name="type" value="location">
+                        
+                        <div class="form-group">
+                            <label for="nom2">Nom complet *</label>
+                            <input type="text" id="nom2" name="nom" required>
+                        </div>
+                        
+                        <section class="vehicle-section" id="vehicule1">
+    <div class="detail-content">
+        <!-- ... images et caractéristiques ... -->
+        
+        <div class="reservation-form">
+            <div class="form-header">
+                <h2><i class="fas fa-calendar-plus"></i> Réserver ce véhicule</h2>
+                <div class="price-summary">
+                    <div class="price-item">
+                        <span>Location jour :</span>
+                        <span>45€</span>
+                    </div>
+                    <div class="price-total">
+                        <span>Total estimé :</span>
+                        <span class="total">45€/jour</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INSÉREZ VOTRE CODE ICI -->
+            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <!-- ... votre formulaire ... -->
+            </form>
+        </div>
+    </div>
+</section>
+                        
+                        <button type="submit" class="btn-reserver">
+                            <i class="fas fa-paper-plane"></i> Envoyer la demande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+     
+        <!-- VÉHICULE 4 - mercedes (VENTE) -->
+        <section class="vehicle-section" id="vehicule4">
+            <div class="detail-content">
+                <!-- IMAGES -->
+                <div class="detail-gallery">
+                    <div class="main-image">
+                        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="BMW X5">
+                    </div>
+                </div>
+
+                <!-- INFORMATIONS -->
+                <div class="detail-info">
+                    <div class="vehicle-header">
+                        <h1>Mercedes Classe A</h1>
+                        <div class="vehicle-badge vente">Vente</div>
+                        <div class="vehicle-price">70 Millions Fcfa</div>
+                    </div>
+
+                    <div class="vehicle-specs">
+                        <h2><i class="fas fa-cogs"></i> Caractéristiques</h2>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <strong>Année</strong>
+                                    <span>2021</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <div>
+                                    <strong>Kilométrage</strong>
+                                    <span>30 000 km</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-gas-pump"></i>
+                                <div>
+                                    <strong>Carburant</strong>
+                                    <span>Hybride</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-palette"></i>
+                                <div>
+                                    <strong>Couleur</strong>
+                                    <span>rouge</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vehicle-description">
+                        <h2><i class="fas fa-file-alt"></i> Description</h2>
+                        <p>La MERCEDES est un SUV de luxe spacieux et performant. Avec sa motorisation hybride, il allie puissance et écologie. Idéal pour les familles et les longs trajets.</p>
+                    </div>
+                </div>
+
+                <!-- FORMULAIRE D'ACHAT -->
+                <div class="reservation-form">
+                    <div class="form-header">
+                        <h2><i class="fas fa-shopping-cart"></i> Acheter ce véhicule</h2>
+                        <div class="price-summary">
+                            <div class="price-item">
+                                <span>Prix :</span>
+                                <span>70 Millions Fcfa</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <input type="hidden" name="véhicule" value="Mercedes">
+                        <input type="hidden" name="prix" value="70 Millions">
+                        <input type="hidden" name="type" value="vente">
+                        
+                        <div class="form-group">
+                            <label for="nom3">Nom complet *</label>
+                            <input type="text" id="nom3" name="nom" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="interet3">Intérêt pour</label>
+                            <select id="interet3" name="interet">
+                                <option value="achat">Achat direct</option>
+                                <option value="credit">Crédit automobile</option>
+                                <option value="leasing">Leasing avec option d'achat</option>
+                                <option value="essai">Essai routier d'abord</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn-reserver">
+                            <i class="fas fa-shopping-cart"></i> Demander un devis
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+ <section class="vehicle-section" id="vehicule4">
+            <div class="detail-content">
+                <!-- IMAGES -->
+                <div class="detail-gallery">
+                    <div class="main-image">
+                        <img src="img/6.jpeg" alt="MERCEDES CLASS A">
+                    </div>
+                </div>
+                
+
+                <!-- INFORMATIONS -->
+                <div class="detail-info">
+                    <div class="vehicle-header">
+                        <h1>BMW X5</h1>
+                        <div class="vehicle-badge vente">Vente</div>
+                        <div class="vehicle-price">52000000F</div>
+                    </div>
+
+                    <div class="vehicle-specs">
+                        <h2><i class="fas fa-cogs"></i> Caractéristiques</h2>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <strong>Année</strong>
+                                    <span>2021</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <div>
+                                    <strong>Kilométrage</strong>
+                                    <span>30 000 km</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-gas-pump"></i>
+                                <div>
+                                    <strong>Carburant</strong>
+                                    <span>Hybride</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-palette"></i>
+                                <div>
+                                    <strong>Couleur</strong>
+                                    <span>Gris anthracite</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vehicle-description">
+                        <h2><i class="fas fa-file-alt"></i> Description</h2>
+                        <p>Le BMW X5 est un SUV de luxe spacieux et performant. Avec sa motorisation hybride, il allie puissance et écologie. Idéal pour les familles et les longs trajets.</p>
+                    </div>
+                </div>
+
+                <!-- FORMULAIRE D'ACHAT -->
+                <div class="reservation-form">
+                    <div class="form-header">
+                        <h2><i class="fas fa-shopping-cart"></i> Acheter ce véhicule</h2>
+                        <div class="price-summary">
+                            <div class="price-item">
+                                <span>Prix :</span>
+                                <span>52 000 000 Fcfa</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <input type="hidden" name="véhicule" value="BMW X5">
+                        <input type="hidden" name="prix" value="52000000F">
+                        <input type="hidden" name="type" value="vente">
+                        
+                        <div class="form-group">
+                            <label for="nom3">Nom complet *</label>
+                            <input type="text" id="nom3" name="nom" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="interet3">Intérêt pour</label>
+                            <select id="interet3" name="interet">
+                                <option value="achat">Achat direct</option>
+                                <option value="credit">Crédit automobile</option>
+                                <option value="leasing">Leasing avec option d'achat</option>
+                                <option value="essai">Essai routier d'abord</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn-reserver">
+                            <i class="fas fa-shopping-cart"></i> Demander un devis
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!--vehicule 5-->
+
+ <section class="vehicle-section" id="vehicule5">
+            <div class="detail-content">
+                <!-- IMAGES -->
+                <div class="detail-gallery">
+                    <div class="main-image">
+                        <img src="img/8.jpeg" alt="MERCEDES GLE">
+                    </div>
+                </div>
+
+                <!-- INFORMATIONS -->
+                <div class="detail-info">
+                    <div class="vehicle-header">
+                        <h1>MERCEDES GLE</h1>
+                        <div class="vehicle-badge vente">Vente</div>
+                        <div class="vehicle-price">30 000 000 Fcfa</div>
+                    </div>
+
+                    <div class="vehicle-specs">
+                        <h2><i class="fas fa-cogs"></i> Caractéristiques</h2>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <strong>Année</strong>
+                                    <span>2023</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <div>
+                                    <strong>Kilométrage</strong>
+                                    <span>30 000 km</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-gas-pump"></i>
+                                <div>
+                                    <strong>Carburant</strong>
+                                    <span>Hybride</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-palette"></i>
+                                <div>
+                                    <strong>Couleur</strong>
+                                    <span>BLANCHE</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vehicle-description">
+                        <h2><i class="fas fa-file-alt"></i> Description</h2>
+                        <p>La Mercedes Gle est un SUV de luxe spacieux et performant. Avec sa motorisation hybride, il allie puissance et écologie. Idéal pour les familles et les longs trajets.</p>
+                    </div>
+                </div>
+
+                <!-- FORMULAIRE D'ACHAT -->
+                <div class="reservation-form">
+                    <div class="form-header">
+                        <h2><i class="fas fa-shopping-cart"></i> Acheter ce véhicule</h2>
+                        <div class="price-summary">
+                            <div class="price-item">
+                                <span>Prix :</span>
+                                <span>30000000F</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <input type="hidden" name="véhicule" value="MERCEDES GLE">
+                        <input type="hidden" name="prix" value="30000000F">
+                        <input type="hidden" name="type" value="vente">
+                        
+                        <div class="form-group">
+                            <label for="nom3">Nom complet *</label>
+                            <input type="text" id="nom3" name="nom" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="interet3">Intérêt pour</label>
+                            <select id="interet3" name="interet">
+                                <option value="achat">Achat direct</option>
+                                <option value="credit">Crédit automobile</option>
+                                <option value="leasing">Leasing avec option d'achat</option>
+                                <option value="essai">Essai routier d'abord</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn-reserver">
+                            <i class="fas fa-shopping-cart"></i> Demander un devis
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!--vehicule 6-->
+
+ <section class="vehicle-section" id="vehicule6">
+            <div class="detail-content">
+                <!-- IMAGES -->
+                <div class="detail-gallery">
+                    <div class="main-image">
+                        <img src="img/9.jpg" alt="COROLLA">
+                    </div>
+                </div>
+
+                <!-- INFORMATIONS -->
+                <div class="detail-info">
+                    <div class="vehicle-header">
+                        <h1>TOYOTA COROLLA 115</h1>
+                        <div class="vehicle-badge vente">Vente</div>
+                        <div class="vehicle-price">4 500 000 Fcfa</div>
+                    </div>
+
+                    <div class="vehicle-specs">
+                        <h2><i class="fas fa-cogs"></i> Caractéristiques</h2>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <strong>Année</strong>
+                                    <span>2006</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <div>
+                                    <strong>Kilométrage</strong>
+                                    <span>30 000 km</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-gas-pump"></i>
+                                <div>
+                                    <strong>Carburant</strong>
+                                    <span>Hybride</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-palette"></i>
+                                <div>
+                                    <strong>Couleur</strong>
+                                    <span>Rouge</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vehicle-description">
+                        <h2><i class="fas fa-file-alt"></i> Description</h2>
+                        <p>Le BMW X5 est un SUV de luxe spacieux et performant. Avec sa motorisation hybride, il allie puissance et écologie. Idéal pour les familles et les longs trajets.</p>
+                    </div>
+                </div>
+
+                <!-- FORMULAIRE D'ACHAT -->
+                <div class="reservation-form">
+                    <div class="form-header">
+                        <h2><i class="fas fa-shopping-cart"></i> Acheter ce véhicule</h2>
+                        <div class="price-summary">
+                            <div class="price-item">
+                                <span>Prix :</span>
+                                <span>33 000 000 Fcfa</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <input type="hidden" name="véhicule" value="BMW X5">
+                        <input type="hidden" name="prix" value="33 millions">
+                        <input type="hidden" name="type" value="vente">
+                        
+                        <div class="form-group">
+                            <label for="nom3">Nom complet *</label>
+                            <input type="text" id="nom3" name="nom" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="interet3">Intérêt pour</label>
+                            <select id="interet3" name="interet">
+                                <option value="achat">Achat direct</option>
+                                <option value="credit">Crédit automobile</option>
+                                <option value="leasing">Leasing avec option d'achat</option>
+                                <option value="essai">Essai routier d'abord</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn-reserver">
+                            <i class="fas fa-shopping-cart"></i> Demander un devis
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+       
+    </main>
+
+    <footer>
+        <p>© 237 Njoya Car  - Location & Vente de véhicules</p>
+        <p class="footer-info">
+            <i class="fas fa-map-marker-alt"></i> Logpom vallee Soacam
+            <i class="fas fa-phone"></i> +237 690 65 76 28
+            <i class="fas fa-envelope"></i> mohamedpremier72gmail.com
+        </p>
+    </footer>
+
+    <script>
+        // Script simple pour gérer l'affichage initial
+        document.addEventListener('DOMContentLoaded', function() {
+            // Si aucun véhicule n'est sélectionné dans l'URL, afficher le premier
+            if (!window.location.hash) {
+                window.location.hash = 'vehicule1';
+            }
+            
+            // Mettre à jour le lien actif dans la navigation
+            const currentHash = window.location.hash;
+            document.querySelectorAll('.vehicle-nav a').forEach(link => {
+                if (link.getAttribute('href') === currentHash) {
+                    link.classList.add('current-vehicle');
+                }
+            });
+            
+            // Empêcher le scroll automatique
+            if (currentHash) {
+                const element = document.querySelector(currentHash);
+                if (element) {
+                    setTimeout(() => {
+                        element.scrollIntoView({ behavior: 'instant' });
+                    }, 100);
+                }
+            }
+        });
+        
+        // Gérer le clic sur les liens de navigation
+        document.querySelectorAll('.vehicle-nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                // Retirer la classe active de tous les liens
+                document.querySelectorAll('.vehicle-nav a').forEach(l => {
+                    l.classList.remove('current-vehicle');
+                });
+                // Ajouter la classe active au lien cliqué
+                this.classList.add('current-vehicle');
+            });
+        });
+    </script>
+</body>
+</html>
